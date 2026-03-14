@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shattered Weekend - 시나리오 아카이브</title>
+    <style>
+        /* 기본 배경 및 폰트 설정 (다크 로맨스 스릴러 테마) */
+        body {
+            background-color: #121014;
+            color: #e0e0e0;
+            font-family: 'Malgun Gothic', sans-serif;
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+            background-image: radial-gradient(circle at 50% 0%, #2a1620 0%, #121014 100%);
+            min-height: 100vh;
+        }
+
+        /* 메인 타이틀 */
+        .archive-header {
+            font-size: 14px;
+            letter-spacing: 4px;
+            color: #ff4d88;
+            margin-bottom: 15px;
+            font-weight: bold;
+        }
+
+        /* 네비게이션 버튼 (탭) */
+        .nav-container {
+            background: rgba(255, 77, 136, 0.05);
+            border: 1px solid rgba(255, 77, 136, 0.2);
+            border-radius: 15px;
+            padding: 15px;
+            display: flex;
+            gap: 10px;
+            margin-bottom: 30px;
+        }
+
+        .nav-btn {
+            background: rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(255, 77, 136, 0.3);
+            color: #aaa;
+            padding: 10px 25px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+
+        .nav-btn:hover, .nav-btn.active {
+            background: #ff4d88;
+            color: #fff;
+            border-color: #ff4d88;
+            box-shadow: 0 0 15px rgba(255, 77, 136, 0.4);
+        }
+
+        /* 탭 콘텐츠 전환 애니메이션 */
+        .tab-content { display: none; animation: fadeIn 0.5s ease; }
+        .tab-content.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* 시나리오 카드 디자인 */
+        .card {
+            background: rgba(26, 22, 28, 0.8);
+            backdrop-filter: blur(10px);
+            border: 1px solid #3d1b28;
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 20px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+        }
+
+        .quote {
+            text-align: center;
+            font-size: 16px;
+            font-weight: bold;
+            color: #ff80ab;
+            margin: 25px 0;
+            padding: 15px;
+            background: rgba(255, 77, 136, 0.05);
+            border-radius: 10px;
+            border-left: 4px solid #ff4d88;
+        }
+
+        .quote-fatal {
+            color: #ff3366;
+            font-size: 18px;
+            border-left: 4px solid #ff3366;
+            background: rgba(255, 51, 102, 0.08);
+        }
+
+        /* 등장인물 그리드 레이아웃 */
+        .character-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 20px;
+        }
+
+        /* 등장인물 카드 */
+        .character-card {
+            background: linear-gradient(135deg, #1a161c 0%, #2c1e29 100%);
+            border: 1px solid #ff4d88;
+            border-radius: 15px;
+            overflow: hidden;
+            position: relative;
+            cursor: pointer;
+            aspect-ratio: 3 / 4;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(255, 77, 136, 0.1);
+        }
+
+        .character-card:hover { 
+            transform: translateY(-5px); 
+            box-shadow: 0 8px 25px rgba(255, 77, 136, 0.4); 
+        }
+
+        .char-img-placeholder { 
+            width: 100%; height: 100%; 
+            background-color: #0d0a0c; 
+            display: flex; justify-content: center; align-items: center;
+            color: #555; font-size: 40px;
+        }
+        
+        .char-info {
+            position: absolute;
+            bottom: 0; left: 0; right: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.95) 20%, transparent);
+            padding: 20px 15px 15px;
+        }
+
+        .char-name { font-weight: bold; color: #ff80ab; margin-bottom: 5px; font-size: 18px; }
+        .char-desc { font-size: 13px; color: #ccc; }
+
+        /* 팝업 모달창 디자인 */
+        .modal-overlay {
+            display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0,0,0,0.85); backdrop-filter: blur(8px); z-index: 100;
+            justify-content: center; align-items: center; padding: 20px;
+        }
+        
+        .modal-content {
+            background: #1a161c; border: 2px solid #ff4d88; border-radius: 20px;
+            padding: 30px; max-width: 500px; width: 100%; color: white; position: relative;
+            box-shadow: 0 10px 30px rgba(255, 77, 136, 0.3);
+        }
+        
+        .close-btn { position: absolute; top: 15px; right: 20px; cursor: pointer; font-size: 24px; color: #ff80ab; transition: 0.2s; }
+        .close-btn:hover { color: #ff3366; transform: scale(1.1); }
+        
+        .modal-tag { display: inline-block; background: #3d1b28; color: #ff80ab; padding: 3px 10px; border-radius: 12px; font-size: 12px; margin-bottom: 15px; border: 1px solid #ff4d88; }
+        .modal-section { margin-bottom: 15px; }
+        .modal-label { color: #ff4d88; font-weight: bold; margin-bottom: 5px; font-size: 14px; }
+        .modal-text { color: #ddd; font-size: 14px; text-align: justify; }
+    </style>
+</head>
+<body>
+
+    <div class="archive-header">🌙 SHATTERED WEEKEND ARCHIVE</div>
+
+    <div class="nav-container">
+        <button class="nav-btn active" onclick="openTab('tab-scenario')">📖 시나리오</button>
+        <button class="nav-btn" onclick="openTab('tab-characters')">🩸 등장인물</button>
+    </div>
+
+    <div id="tab-scenario" class="tab-content active">
+        <div class="card">
+            <h2 style="color: #ff4d88; margin-top: 0; border-bottom: 1px solid #3d1b28; padding-bottom: 15px;">서프라이즈의 비극</h2>
+            
+            <p>주말 아침, 바쁜 프로젝트가 끝나고 서프라이즈로 방문한 남자친구의 오피스텔. 비밀번호를 조심스럽게 누르려던 찰나, 안에서 먼저 달칵하고 문이 열렸다.</p>
+            
+            <div class="quote">"어머, 누구... 아, 혹시 {{user}} 언니?"</div>
+            
+            <p>문틈 사이로 고개를 내민 건 완전히 처음 보는 여자였다. 짙은 흑발에 묘하게 상기된 뺨, 그리고 실루엣이 드러나는 얇고 붉은 원피스 차림. 살짝 흐트러진 머리칼 사이로 나른한 눈웃음을 지으며, 여자는 마치 내 집인 양 자연스럽게 문턱에 기대어 빤히 나를 올려다보았다.</p>
+            
+            <p>상황을 파악하기도 전에 차갑게 굳어버린 내 시선을 즐기듯, 여자는 여유로운 목소리로 말을 이었다.</p>
+            
+            <div class="quote">"태성 오빠 지금 안에서 씻고 있는데... 어쩌지? 제가 멋대로 문을 열어버렸네요."</div>
+            
+            <p>당황한 기색이라곤 조금도 찾아볼 수 없는 뻔뻔한 태도. 서프라이즈를 위해 사 온 두 잔의 커피가 든 캐리어가 내 손끝에서 잘게 떨렸다. 여자는 굳어있는 내게 조금 더 다가오더니, 귓속말을 하듯 나긋나긋하고 앳된 목소리로 치명적인 한 마디를 던졌다.</p>
+            
+            <div class="quote quote-fatal">"근데 언니. 네 남친 속옷... 생각보다 되게 크더라."</div>
+            
+            <p>악의 없이 순진한 얼굴로 가장 잔인한 비수를 꽂아 넣은 여자는, 이 상황이 너무나도 재미있다는 듯 붉은 입술을 끌어올려 사르르 웃었다. 완벽하다고 믿었던 내 평온한 연애가 산산조각 나는 순간이었다.</p>
+        </div>
+    </div>
+
+    <div id="tab-characters" class="tab-content">
+        <div class="character-grid">
+            
+            <div class="character-card" onclick="openModal('지안', '21세', '순진한 얼굴을 한 여우', `'순진한 얼굴을 한 여우'의 정석, 겉으로는 세상 물정 모르는 척, 해맑은 척하지만 속으로는 철저히 계산적이다. 남의 것을 빼앗을 때 가장 큰 희열을 느끼며, 상대방(본처/여친)이 무너지는 모습을 보며 속으로 비웃는 가학적인 면모가 있다.`, `당황해야 할 상황에서도 절대 당황하지 않고, 오히려 특유의 눈웃음을 치며 상대방의 멘탈을 가루로 만들어버리는 뻔뻔함의 극치를 보여준다.`)">
+                <div class="char-img-placeholder">🦊</div>
+                <div class="char-info">
+                    <div class="char-name">지안</div>
+                    <div class="char-desc">21세 / 불청객</div>
+                </div>
+            </div>
+
+            <div class="character-card" onclick="openModal('태성', '33세', '유혹에 약한 쓰레기 전남친', `{{user}}에게는 늘 다정하고 헌신적인 완벽한 남자친구인 척했지만, 사실은 유혹에 한없이 약하고 우유부단한 쓰레기. 스릴을 즐기면서도 막상 상황이 걸리면 어떻게든 책임을 회피하고 변명하기 바쁘다.`, `지안이 문을 열고 {{user}}를 도발하는 동안 안에서 씻고 있느라 이 대참사를 전혀 모르는 상태. 나중에 젖은 머리로 수건을 닦으며 나왔다가 두 여자가 대치 중인 것을 보고 사색이 될 예정.<br><br><span style='color:#a4b0be'>외형: 깔끔하고 다정한 인상의 훈남. 직장에서도 인정받고 대인관계도 원만한, 겉보기엔 '1등 신랑감' 스타일</span>`)">
+                <div class="char-img-placeholder">💔</div>
+                <div class="char-info">
+                    <div class="char-name">태성</div>
+                    <div class="char-desc">33세 / (구)남자친구</div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <div id="char-modal" class="modal-overlay" onclick="closeModal(event)">
+        <div class="modal-content" onclick="event.stopPropagation()">
+            <span class="close-btn" onclick="closeModal(event)">✖</span>
+            
+            <h2 id="modal-name" style="margin: 0 0 5px 0; color: #ffffff; font-size: 28px;">이름</h2>
+            <div class="modal-tag" id="modal-age">나이</div>
+            <div id="modal-subtitle" style="color: #ff80ab; font-style: italic; margin-bottom: 20px; font-size: 15px;">서브타이틀</div>
+            
+            <div class="modal-section">
+                <div class="modal-label">🩸 성격</div>
+                <div class="modal-text" id="modal-personality">성격 설명</div>
+            </div>
+            
+            <div class="modal-section" style="margin-top: 20px;">
+                <div class="modal-label">🩸 특징</div>
+                <div class="modal-text" id="modal-traits">특징 설명</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function openTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
+            document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active'));
+            
+            document.getElementById(tabId).classList.add('active');
+            event.currentTarget.classList.add('active');
+        }
+
+        function openModal(name, age, subtitle, personality, traits) {
+            document.getElementById('modal-name').innerText = name;
+            document.getElementById('modal-age').innerText = age;
+            document.getElementById('modal-subtitle').innerText = subtitle;
+            document.getElementById('modal-personality').innerHTML = personality;
+            document.getElementById('modal-traits').innerHTML = traits;
+            
+            document.getElementById('char-modal').style.display = 'flex';
+        }
+
+        function closeModal(event) {
+            document.getElementById('char-modal').style.display = 'none';
+        }
+    </script>
+
+</body>
+</html>
